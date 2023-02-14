@@ -1,1 +1,3 @@
-### **Parameters Description** :
+### **Parameters Description of endpoint_config:**
+>* 
+
