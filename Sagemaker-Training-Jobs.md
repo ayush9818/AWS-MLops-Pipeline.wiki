@@ -11,3 +11,25 @@
 
 ### **Parameters Description for Train Config** :
 
+### data_config
+> * input_dataset_path : relative s3 path of output.manifest file generated after completing labelling job
+> * split_dict : dictionary representing train and validation split. For eg : {'train' : 0.7, 'valid' : 0.3}
+> * dataset_save_dir : container directory in which dataset will be saved. Can keep this constant as mentioned in sample config.
+> * yaml_file_path : yolo yaml file path for model training inside container. Can keep this constant as mentioned in sample config.
+> * model_dir : container directory in which final model will be saved. Can keep this constant as mentioned in sample config.
+
+### aws_config
+> * bucket_name : name of the s3 bucket used in the pipeline
+
+### model_config
+> * model : name of the pre-trained weights file. For eg : yolov8n.pt
+> * data : can keep empty. It will be overwritten with yaml_file_path from data_config
+> * epochs : Number of epochs for which model is to be trained
+> * batch : batch_size to be used
+> * imgsz : image size used for model training 
+
+More training parameters can be found at [Link](https://docs.ultralytics.com/cfg/) under Training Section.
+
+### inference_config
+
+
