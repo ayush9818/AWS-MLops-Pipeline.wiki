@@ -8,7 +8,7 @@
 > * data_dir : local directory where config.json is present which is to be used as training config for model training. [Link](https://github.com/ayush9818/AWS-MLops-Pipeline/blob/main/data/config.json)
 > * base_job_name : name of the training job
 > * job_dir : relative s3 directory where all the jobs needed to be created
-
+----
 ### **Parameters Description for Train Config** :
 
 ### data_config
@@ -30,6 +30,14 @@
 
 More training parameters can be found at [Link](https://docs.ultralytics.com/cfg/) under Training Section.
 
+### deploy_config
+> * deploy_dir : relative s3 directory where the trained model artifact should be uploaded
+> * model_name : Name of the model artifact (tar.gz file which is created for inference purposes)
+
 ### inference_config
+> * weights : can be kept empty. Will be filled during model training with name of the weight file
+> * iou : NMS IOU value which shall be used during inference. 
+> * augment : Flag to enable run time augmentation
+More inference parameters can be found at [Link](https://docs.ultralytics.com/cfg/) under Inference Section.
 
 
