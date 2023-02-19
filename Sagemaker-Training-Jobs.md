@@ -41,3 +41,24 @@ More training parameters can be found at [Link](https://docs.ultralytics.com/cfg
 More inference parameters can be found at [Link](https://docs.ultralytics.com/cfg/) under Inference Section.
 
 
+## Files Description
+
+* training/train.py : entrypoint for the Docker Container and kind of pipeline controller for whole training pipeline. 
+   * Call data preparation scripts (training/prepare_dataset.py) and prepare the data in Yolov8 format.
+   * After data preparation step, invokes training of Yolov8 model
+   * After training is done, prepare the model artifacts and deploy them on s3
+
+* training/prepare_dataset.py : master scrip to perform all data-preparation operations for yolov8 model training
+  * downloading images on the instance
+  * Splitting the dataset into train and valid 
+  * Converting the sagemaker annotations into yolo acceptable annotations
+  * Prepare annotation files for yolov8 in .txt format 
+  * Prepare a master dataset yaml file which contain all training data info and label info
+
+* training/dockerd-entrypoint.py : This script is invoked when docker run <image_name> train command is invoked by sagemaker. In turn, this script calls the train.py file which is described above.
+
+* create_training_jobs.py : This file contains the AWS_Job_Scheduler class. This class basically creates an on-demand training job on Sagemaker. This class basically performs two things : 
+  * upload the relevant config files on s3 which contains dataset info, training params info etc. These files will be downloaded in the training instance for model training
+  * Once the data is uploaded, it will create a Sagemaker Estimator class and create a training job on S3.
+
+
