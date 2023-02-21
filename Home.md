@@ -1,3 +1,4 @@
 Welcome to the AWS MLOps Pipeline Wiki!!
 
-![image](https://github.com/ayush9818/AWS-MLops-Pipeline/blob/7ea4a0038fff73bed808cb27ed2686688d8c4f4b/configs/flowchart.png)
+![flowchart](https://user-images.githubusercontent.com/43469729/220429386-736fb222-abc8-44a6-bef0-012833dd6327.png)
+
